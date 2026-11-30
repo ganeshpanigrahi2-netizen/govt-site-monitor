@@ -1,0 +1,36 @@
+name: 90-Minute Government Site Monitor
+
+on:
+  schedule:
+    # Runs at :00 and :30 of every 3rd hour (~90 min cadence in UTC)
+    - cron: '0,30 */3 * * *'
+  workflow_dispatch: # Lets you click "Run workflow" manually anytime
+
+jobs:
+  run-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Allows writing the CSV results back to the repo
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Execute Check Script
+        run: python monitor.py
+
+      - name: Save & Commit Results CSV
+        run: |
+          git config --global user.name "GitHub Action Bot"
+          git config --global user.email "action@github.com"
+          git add latest_status.csv
+          git commit -m "Auto-update status log [skip ci]" || echo "No changes to commit"
+          git push
