@@ -2,7 +2,6 @@ import datetime
 import os
 import time
 import requests
-
 # 15 Verified Government Verification Portals
 SITES = [
     {
@@ -100,7 +99,6 @@ SITES = [
         "url": "https://putusan3.mahkamahagung.go.id/",
     },
 ]
-
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,"
@@ -110,10 +108,26 @@ HEADERS = {
         "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
     ),
     "Accept-Language": "en-US,en;q=0.9",
+    "sec-ch-ua": (
+        '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"'
+    ),
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-site": "none",
     "Connection": "keep-alive",
 }
-
-
+MAINTENANCE_PHRASES = [
+    "down for maintenance",
+    "under maintenance",
+    "scheduled maintenance",
+    "system maintenance",
+    "currently undergoing maintenance",
+    "site is temporarily down",
+    "pemeliharaan sistem",
+    "sedang dalam pemeliharaan",
+]
 def check_site(site):
   start = time.time()
   try:
@@ -122,30 +136,28 @@ def check_site(site):
     )
     latency = round((time.time() - start) * 1000)
     code = res.status_code
-
+    body = res.text.lower()
+    # 1. First check if response explicitly announces maintenance (regardless of HTTP status code)
+    if any(phrase in body for phrase in MAINTENANCE_PHRASES):
+      return "MAINTENANCE", code, latency
+    # 2. If status is HTTP 200, the portal server is UP and responding
     if code == 200:
-      # If HTTP 200 OK, the web server is UP and responding normally
       return "ACTIVE", code, latency
+    # 3. If HTTP 403 without maintenance text, server is online but shielded by WAF/Cloudflare
     elif code == 403:
-      # Server is online, but WAF / Cloudflare rejected runner IP
       return "REFUSED_BOT_PROTECT", code, latency
+    # 4. Standard outages or server errors (500, 502, 504)
     else:
       return "INACTIVE", code, latency
   except Exception:
     latency = round((time.time() - start) * 1000)
     return "INACTIVE", "TIMEOUT/ERR", latency
-
-
 def main():
-  # Accurate Indian Standard Time (IST = UTC + 5:30)
   now_ist = (
       datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
   ).strftime("%Y-%m-%d %H:%M IST")
   print(f"--- Running 30-Min Availability Check at {now_ist} ---")
-
   csv_file = "latest_status.csv"
-
-  # Overwrite with current real-time snapshot
   with open(csv_file, "w") as f:
     f.write(
         "Timestamp_IST,Country,Task_Key,Portal_Name,Target_URL,Status,HTTP_Code,Latency_ms\n"
@@ -156,7 +168,5 @@ def main():
       f.write(
           f'"{now_ist}","{site["country"]}","{site["task"]}","{site["name"]}","{site["url"]}","{status}","{code}",{latency}\n'
       )
-
-
 if __name__ == "__main__":
   main()
