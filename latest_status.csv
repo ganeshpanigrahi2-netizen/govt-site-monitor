@@ -1,16 +1,16 @@
 Timestamp_IST,Country,Task_Key,Portal_Name,Target_URL,Status,HTTP_Code,Latency_ms
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_ibig","Pag-IBIG Fund","https://www.pagibigfundservices.com/virtualpagibig/OPF.aspx?PT=MC","ACTIVE","200",1232
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_driving_license","LTO Portal","https://portal.lto.gov.ph/ords/f?p=1200:HOME::","MAINTENANCE","200",1217
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_business_name_search","DTI BNRS","https://bnrs.dti.gov.ph/search","ACTIVE","200",600
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_prc","PRC Licensure","https://verification.prc.gov.ph/","ACTIVE","200",1611
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_sec","SEC Philippines","https://checkwithsec.sec.gov.ph/","REFUSED_BOT_PROTECT","403",457
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_sss","SSS Employer","https://employer.sss.gov.ph/employer/rcscsp/pages/csp_web_index.jsp","ACTIVE","200",2619
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_umid_sss","SSS Member / UMID","https://member.sss.gov.ph/members/","ACTIVE","200",1245
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_tin","BIR TIN (ORUS)","https://orus.bir.gov.ph/","MAINTENANCE","200",2001
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_philsys","PhilSys PSA eVerify","https://verify.philsys.gov.ph/","ACTIVE","200",974
-"2026-12-01 03:16 IST","PHL","verify_with_source_phl_nbi","NBI Clearance","https://clearance.nbi.gov.ph/","ACTIVE","200",1070
-"2026-12-01 03:16 IST","IDN","verify_with_source_idn_nib","OSS RBA Business","https://oss.go.id/","ACTIVE","200",2019
-"2026-12-01 03:16 IST","IDN","verify_with_source_idn_skk","AHU Online Legal","https://ahu.go.id/","ACTIVE","200",2300
-"2026-12-01 03:16 IST","IDN","verify_with_source_idn_ktp","Dukcapil Identity","https://dukcapil.kemendagri.go.id/","INACTIVE","TIMEOUT/ERR",50273
-"2026-12-01 03:16 IST","IDN","verify_with_source_idn_npwp","DJP Online Tax","https://djponline.pajak.go.id/","ACTIVE","200",1093
-"2026-12-01 03:16 IST","IDN","verify_with_source_idn_court_record_check","Mahkamah Agung","https://putusan3.mahkamahagung.go.id/","REFUSED_BOT_PROTECT","403",415
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_ibig","Pag-IBIG Fund","https://www.pagibigfundservices.com/virtualpagibig/OPF.aspx?PT=MC","ACTIVE","200",1284
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_driving_license","LTO Portal","https://portal.lto.gov.ph/ords/f?p=1200:HOME::","MAINTENANCE","200",1568
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_business_name_search","DTI BNRS","https://bnrs.dti.gov.ph/search","REFUSED_BOT_PROTECT","403",897
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_prc","PRC Licensure","https://verification.prc.gov.ph/","ACTIVE","200",1608
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_sec","SEC Philippines","https://checkwithsec.sec.gov.ph/","REFUSED_BOT_PROTECT","403",221
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_sss","SSS Employer","https://employer.sss.gov.ph/employer/rcscsp/pages/csp_web_index.jsp","ACTIVE","200",1441
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_umid_sss","SSS Member / UMID","https://member.sss.gov.ph/members/","ACTIVE","200",1437
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_tin","BIR TIN (ORUS)","https://orus.bir.gov.ph/","REFUSED_BOT_PROTECT","403",1137
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_philsys","PhilSys PSA eVerify","https://verify.philsys.gov.ph/","ACTIVE","200",848
+"2026-12-01 06:41 IST","PHL","verify_with_source_phl_nbi","NBI Clearance","https://clearance.nbi.gov.ph/","ACTIVE","200",843
+"2026-12-01 06:41 IST","IDN","verify_with_source_idn_nib","OSS RBA Business","https://oss.go.id/","ACTIVE","200",1543
+"2026-12-01 06:41 IST","IDN","verify_with_source_idn_skk","AHU Online Legal","https://ahu.go.id/","ACTIVE","200",3919
+"2026-12-01 06:41 IST","IDN","verify_with_source_idn_ktp","Dukcapil Identity","https://dukcapil.kemendagri.go.id/","INACTIVE","TIMEOUT/ERR",50246
+"2026-12-01 06:41 IST","IDN","verify_with_source_idn_npwp","DJP Online Tax","https://djponline.pajak.go.id/","ACTIVE","200",1536
+"2026-12-01 06:41 IST","IDN","verify_with_source_idn_court_record_check","Mahkamah Agung","https://putusan3.mahkamahagung.go.id/","REFUSED_BOT_PROTECT","403",232
